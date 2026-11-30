@@ -1,0 +1,183 @@
+/* ------------------------------------------------------------------
+   Storefront responsive system
+   Shared across landing, category, product, cart, search, about & 404.
+   Unlayered so it can normalise grid/flex behaviour above utilities.
+------------------------------------------------------------------- */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+#wrap {
+  overflow-x: clip;
+}
+
+.container-samsung {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-left: max(var(--container-pad), var(--safe-left));
+  padding-right: max(var(--container-pad), var(--safe-right));
+}
+
+/* Intrinsic grid/flex children must be allowed to shrink. */
+main :where(.grid, .flex) > * {
+  min-width: 0;
+}
+main :where(h1, h2, h3, p, dd, a, span) {
+  overflow-wrap: break-word;
+}
+main img,
+footer img {
+  max-width: 100%;
+}
+
+/* Horizontal rails must scroll, never compress their labels into each other. */
+.category-rail > *,
+nav[aria-label="Breadcrumb"] > * {
+  flex: 0 0 auto;
+  min-width: max-content;
+}
+
+/* Unified product grid: one column on very small screens, then 2/3/4. */
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+@media (min-width: 360px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (min-width: 640px) {
+  .product-grid { gap: 16px; }
+}
+@media (min-width: 768px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+}
+@media (min-width: 1280px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+}
+/* Category keeps three columns next to its filter until there is room for four. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .product-grid--catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1440px) {
+  .product-grid--catalog { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Comfortable touch targets without enlarging desktop UI. */
+@media (pointer: coarse) {
+  main button,
+  main select,
+  main input[type="search"] {
+    min-height: 44px;
+  }
+  main button[class*="rounded-full"] {
+    min-width: 44px;
+  }
+  .product-card-compact button {
+    min-width: 44px;
+  }
+}
+
+/* Filter/sort controls: full-width row only when space is genuinely tight. */
+@media (max-width: 359px) {
+  .catalog-toolbar {
+    align-items: stretch;
+  }
+  .catalog-toolbar > * {
+    width: 100%;
+  }
+  .catalog-toolbar label,
+  .catalog-toolbar select {
+    width: 100%;
+  }
+}
+
+/* Dialogs and drawers use dynamic viewport height + device safe areas. */
+.mobile-panel {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-bottom: max(20px, var(--safe-bottom));
+  overscroll-behavior: contain;
+}
+
+/* Tablet product page: balanced gallery and buy box instead of a giant square. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pdp-layout {
+    grid-template-columns: minmax(0, 1.04fr) minmax(280px, 0.96fr);
+    gap: 28px;
+  }
+  .pdp-gallery img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Very narrow product buy box: purchase actions stack instead of squeezing. */
+@media (max-width: 359px) {
+  .pdp-actions {
+    flex-direction: column;
+  }
+  .pdp-actions > * {
+    width: 100%;
+  }
+  .pdp-quantity {
+    justify-content: space-between;
+  }
+  .cart-line {
+    gap: 10px;
+  }
+}
+
+/* Mobile purchase bar, only shown on PDP. */
+.pdp-mobile-bar {
+  padding-bottom: max(10px, var(--safe-bottom));
+  padding-left: max(16px, var(--safe-left));
+  padding-right: max(16px, var(--safe-right));
+}
+
+/* Footer bottom area may wrap naturally on every width. */
+.footer-legal-row {
+  min-width: 0;
+}
+
+/* Short landscape screens: preserve a usable, compact hero. */
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 640px) {
+  #hero {
+    height: calc(100svh - var(--header-h));
+    min-height: 320px;
+    max-height: 460px;
+  }
+  #hero .text-hero {
+    font-size: clamp(48px, 16vh, 72px);
+  }
+  #hero-panel > div:first-child {
+    padding-top: 12px;
+  }
+  #hero .hero-explore,
+  #hero .hero-scroll {
+    display: none;
+  }
+}
+
+/* Wide screens: keep commerce reading measures and card sizes controlled. */
+@media (min-width: 1920px) {
+  .pdp-layout {
+    grid-template-columns: minmax(0, 1fr) 480px;
+    gap: 72px;
+  }
+  .product-grid {
+    gap: 24px;
+  }
+}
+
+/* Avoid motion caused by responsive layout shifts on reduced-motion devices. */
+@media (prefers-reduced-motion: reduce) {
+  .product-grid > *,
+  .pdp-layout > * {
+    scroll-behavior: auto;
+  }
+}
