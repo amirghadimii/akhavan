@@ -39,11 +39,20 @@ const slides = [
 
 export default function Hero() {
   const [active, setActive] = useState(0);
+  const [prevActive, setPrevActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [touchX, setTouchX] = useState<number | null>(null);
 
-  const next = useCallback(() => setActive((a) => (a + 1) % slides.length), []);
-  const prev = useCallback(() => setActive((a) => (a - 1 + slides.length) % slides.length), []);
+  const goTo = useCallback((idx: number | ((curr: number) => number)) => {
+    setActive((curr) => {
+      const target = typeof idx === "function" ? idx(curr) : idx;
+      if (target !== curr) setPrevActive(curr);
+      return target;
+    });
+  }, []);
+
+  const next = useCallback(() => goTo((a) => (a + 1) % slides.length), [goTo]);
+  const prev = useCallback(() => goTo((a) => (a - 1 + slides.length) % slides.length), [goTo]);
 
   useEffect(() => {
     if (paused) return;
@@ -60,8 +69,8 @@ export default function Hero() {
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") next();
         if (e.key === "ArrowRight") prev();
-        if (e.key === "Home") setActive(0);
-        if (e.key === "End") setActive(slides.length - 1);
+        if (e.key === "Home") goTo(0);
+        if (e.key === "End") goTo(slides.length - 1);
       }}
       onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -72,24 +81,59 @@ export default function Hero() {
       }}
       className="group/hero relative isolate overflow-hidden bg-[#0b0f19] text-white select-none outline-none"
     >
-      {/* Horizontal sliding track (LTR track for exact 0-offset alignment, RTL content inside each slide) */}
-      <div
-        dir="ltr"
-        className="flex w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-        style={{ transform: `translate3d(-${active * 100}%, 0, 0)` }}
-      >
+      {/* Stacked full-width slides (zero white seam, zero RTL offset) */}
+      <div className="relative grid min-h-[520px] w-full overflow-hidden bg-[#0b0f19] sm:min-h-[560px] lg:h-[min(660px,calc(100svh-var(--header-h)))] lg:min-h-[540px]">
         {slides.map((slide, i) => {
           const isActive = i === active;
+          const isPrev = i === prevActive && !isActive;
+          const offset = isActive ? "0%" : isPrev ? "0%" : i > active ? "-100%" : "100%";
           return (
             <div
               key={slide.eyebrow}
-              dir="rtl"
               aria-hidden={!isActive}
-              style={{ backgroundColor: slide.bg }}
-              className="relative grid min-h-[520px] w-full min-w-full flex-none grid-cols-1 sm:min-h-[560px] lg:h-[min(660px,calc(100svh-var(--header-h)))] lg:min-h-[540px] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
+              style={{
+                backgroundColor: slide.bg,
+                transform: `translate3d(${offset}, 0, 0)`,
+              }}
+              className={cn(
+                "col-start-1 row-start-1 relative flex h-full w-full flex-col justify-end overflow-hidden will-change-transform lg:justify-center",
+                isActive
+                  ? "z-20 opacity-100 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  : isPrev
+                  ? "pointer-events-none z-10 opacity-100"
+                  : "pointer-events-none z-0 opacity-0"
+              )}
             >
+              {/* Media layer (top on mobile, seamless left 60% on desktop — zero column seam) */}
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[60%]">
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  draggable={false}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding={i === 0 ? "sync" : "async"}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  className={cn(
+                    "h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    isActive ? "scale-100" : "scale-105"
+                  )}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 lg:hidden"
+                  style={{ background: `linear-gradient(to top, ${slide.bg}, transparent 60%)` }}
+                  aria-hidden
+                />
+              </div>
+
+              {/* Continuous desktop gradient overlay (eliminates any 1px seam) */}
+              <div
+                className="pointer-events-none absolute inset-0 hidden lg:block"
+                style={{ background: `linear-gradient(to left, ${slide.bg} 38%, ${slide.bg}e6 47%, ${slide.bg}40 58%, transparent 72%)` }}
+                aria-hidden
+              />
+
               {/* Text column (Right side in RTL) */}
-              <div className="relative z-10 order-2 flex flex-col justify-center px-5 pb-16 pt-6 text-right sm:px-10 md:px-14 lg:order-1 lg:pb-12 lg:pl-10 lg:pr-[max(40px,calc((100%-var(--container-max))/2+var(--container-pad)))]">
+              <div className="relative z-10 flex flex-col justify-center px-5 pb-16 pt-6 text-right sm:px-10 md:px-14 lg:w-[48%] lg:pb-12 lg:pl-8 lg:pr-[max(48px,calc((100vw-var(--container-max))/2+var(--container-pad)))]">
                 <p
                   key={isActive ? `eyebrow-${active}` : `eyebrow-idle-${i}`}
                   className={cn(
@@ -148,27 +192,6 @@ export default function Hero() {
                   </Link>
                 </div>
               </div>
-
-              {/* Media column (Left side in RTL) */}
-              <div className="relative order-1 aspect-[16/10] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:h-full">
-                <img
-                  src={slide.image}
-                  alt={slide.title}
-                  draggable={false}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  decoding={i === 0 ? "sync" : "async"}
-                  fetchPriority={i === 0 ? "high" : "low"}
-                  className={cn(
-                    "h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-                    isActive ? "scale-100" : "scale-105"
-                  )}
-                />
-                {/* Soft edge blend into text panel */}
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent lg:bg-gradient-to-l lg:from-[#0b0f19] lg:via-[#0b0f19]/20 lg:to-transparent"
-                  aria-hidden
-                />
-              </div>
             </div>
           );
         })}
@@ -203,7 +226,7 @@ export default function Hero() {
                 role="tab"
                 aria-selected={isActive}
                 aria-label={slide.title}
-                onClick={() => setActive(i)}
+                onClick={() => goTo(i)}
                 className={cn(
                   "relative h-1.5 overflow-hidden rounded-full transition-all duration-500",
                   isActive ? "w-12 bg-white/30 sm:w-16" : "w-5 bg-white/35 hover:bg-white/60 sm:w-7"
