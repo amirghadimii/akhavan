@@ -26,7 +26,7 @@ export default function Header() {
   const [panel, setPanel] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
-  const [accordion, setAccordion] = useState<number | null>(0);
+  const [accordion, setAccordion] = useState<number | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
