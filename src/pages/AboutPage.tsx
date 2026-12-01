@@ -19,7 +19,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-l from-[#111b33]/50 to-[#111b33]/95" aria-hidden />
         <div className="container-samsung relative py-14 sm:py-16 md:py-24">
           <Reveal variant="blur"><p className="text-xs font-bold text-sky">درباره گروه صنعتی اخوان</p></Reveal>
-          <Reveal delay={80}><h1 className="mt-3 max-w-[16ch] font-display text-[clamp(36px,7vw,68px)] font-black leading-[1.15] tracking-[-0.035em]">اخوان، جریان زندگی</h1></Reveal>
+          <Reveal delay={80}><h1 className="mt-3 max-w-[16ch] font-display text-[clamp(36px,7vw,68px)] font-black leading-[1.15] tracking-[-0.035em]">اخوان، نبض زندگی در تمام روز</h1></Reveal>
           <Reveal delay={150}><p className="mt-5 max-w-[58ch] text-sm leading-8 text-white/80 sm:text-base md:text-lg">گروه صنعتی اخوان نخستین تولیدکننده‌ی تخصصی تجهیزات آشپزخانه در کشور است؛ تولیدی که با دانش مهندسین، ماشین‌آلات مدرن و ایده‌های خلاقانه شکل گرفته است.</p></Reveal>
           <Reveal delay={230}><Link to="/category/all" className="magnetic mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#111b33] hover:bg-sky">مشاهده محصولات <ArrowRight width={17} className="rotate-180" /></Link></Reveal>
         </div>

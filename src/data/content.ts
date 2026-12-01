@@ -51,7 +51,7 @@ export const trending = ["Gi149S", "F51 Pro Max", "سینک ۳۲۱", "هود ا�
 
 export type HeroTab = { id: string; lines: [string, string]; eyebrow: string; shop: string; href: string };
 export const heroTabs: HeroTab[] = [
-  { id: "hobs", lines: ["اخوان", "جریان زندگی"], eyebrow: "تجهیزات آشپزخانه", shop: "گاز رومیزی", href: "/category/hobs" },
+  { id: "hobs", lines: ["اخوان، نبض زندگی", "در تمام روز"], eyebrow: "تجهیزات آشپزخانه", shop: "گاز رومیزی", href: "/category/hobs" },
   { id: "ovens", lines: ["هنر پخت‌وپز", "با فر توکار اخوان"], eyebrow: "طراحی برای آشپزخانه‌ی شما", shop: "فر توکار", href: "/category/ovens" },
   { id: "sinks", lines: ["جزئیات ماندگار", "برای خانه‌ی شما"], eyebrow: "سینک و هود اخوان", shop: "سینک ظرفشویی", href: "/category/sinks" },
 ];
@@ -78,7 +78,7 @@ export const stories = [
 
 export const about = {
   eyebrow: "درباره اخوان",
-  title: "اخوان، جریان زندگی",
+  title: "اخوان، نبض زندگی در تمام روز",
   body: "گروه صنعتی اخوان نخستین تولیدکننده‌ی تخصصی تجهیزات آشپزخانه در کشور است؛ با دانش مهندسی، ماشین‌آلات مدرن و ایده‌های خلاقانه، تجهیزات توکار باکیفیت و محبوب تولید می‌کند.",
   cta: "آشنایی بیشتر با اخوان",
   href: "/about",
