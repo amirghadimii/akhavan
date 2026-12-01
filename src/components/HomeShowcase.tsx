@@ -71,7 +71,7 @@ export default function HomeShowcase() {
             <div className="grid items-center md:grid-cols-[1.05fr_0.95fr]">
               <div className="order-2 flex flex-col items-start justify-center px-6 py-8 text-right sm:px-10 sm:py-12 md:order-1 md:px-14 md:py-16">
                 <span className="mb-2 text-[11px] font-bold text-[#9b6a2f]">منتخب تجهیزات تهویه</span>
-                <h2 className="font-display text-[clamp(24px,4vw,38px)] font-black leading-[1.25] text-[#1f2937]">
+                <h2 className="font-display text-[clamp(20px,3vw,28px)] font-black leading-[1.3] text-[#1f2937]">
                   {activeHood.title}
                 </h2>
                 <p className="mt-2.5 max-w-[42ch] text-xs leading-7 text-grey-mid sm:text-sm">
@@ -165,7 +165,7 @@ export default function HomeShowcase() {
 
               <div className="flex flex-col items-start justify-center px-6 py-8 text-right sm:px-10 sm:py-12 md:px-14 md:py-16">
                 <span className="mb-2 text-[11px] font-bold text-sky">پرفروش‌ترین سری Gi</span>
-                <h2 className="font-display text-[clamp(24px,4vw,38px)] font-black leading-[1.25]">
+                <h2 className="font-display text-[clamp(20px,3vw,28px)] font-black leading-[1.3]">
                   محبوب‌ترین گاز رومیزی
                 </h2>
                 <p className="mt-2.5 max-w-[42ch] text-xs leading-7 text-white/75 sm:text-sm">

@@ -29,7 +29,7 @@ export default function AboutPage() {
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <Reveal variant="right">
             <p className="text-xs font-bold text-[#9b6a2f]">تجهیزات آشپزخانه اخوان</p>
-            <h2 className="mt-2 font-display text-[clamp(28px,5vw,44px)] font-black leading-tight tracking-[-0.03em]">کیفیت و تنوع، برای هر سبک آشپزخانه</h2>
+            <h2 className="mt-2 font-display text-[clamp(22px,3.5vw,30px)] font-black leading-[1.3] tracking-[-0.02em]">کیفیت و تنوع، برای هر سبک آشپزخانه</h2>
             <p className="mt-4 text-sm leading-8 text-grey-mid sm:text-base">اخوان انواع اجاق گاز، هود آشپزخانه، سینک ظرفشویی و فر توکار را با تنوع گسترده ارائه می‌کند. گازهای صفحه‌ای در مدل‌های استیل، شیشه‌ای و مبله و فرها با برنامه‌های متنوع پخت تولید می‌شوند.</p>
             <p className="mt-3 text-sm leading-8 text-grey-mid sm:text-base">خانه اخوان به‌عنوان عامل اصلی فروش، محصولات را با مشاوره تخصصی، خدمات پس از فروش و شرایط ارسال به مشتریان ارائه می‌کند.</p>
           </Reveal>
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <section className="bg-[#f3f1ec] py-12 md:py-16">
         <div className="container-samsung">
-          <Reveal><h2 className="font-display text-2xl font-black sm:text-3xl">ویژگی‌های اخوان هوم</h2><p className="mt-2 text-sm text-grey-mid">خدماتی که خرید را ساده‌تر و مطمئن‌تر می‌کند.</p></Reveal>
+          <Reveal><h2 className="font-display text-xl font-black sm:text-2xl">ویژگی‌های اخوان هوم</h2><p className="mt-2 text-sm text-grey-mid">خدماتی که خرید را ساده‌تر و مطمئن‌تر می‌کند.</p></Reveal>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map(({ title, text, Icon }, i) => (
               <Reveal key={title} delay={i * 80}><div className="h-full rounded-2xl bg-white p-5"><Icon width={24} height={24} className="text-[#9b6a2f]" /><h3 className="mt-4 font-display text-lg font-bold">{title}</h3><p className="mt-1.5 text-xs leading-7 text-grey-mid sm:text-sm">{text}</p></div></Reveal>
@@ -49,7 +49,7 @@ export default function AboutPage() {
       </section>
 
       <section className="container-samsung py-12 md:py-16 lg:py-20">
-        <Reveal><h2 className="font-display text-2xl font-black sm:text-3xl">محصولات اخوان</h2><p className="mt-2 text-sm text-grey-mid">برای مشاهده مدل‌ها و استعلام قیمت روز، دسته‌ی موردنظر را انتخاب کنید.</p></Reveal>
+        <Reveal><h2 className="font-display text-xl font-black sm:text-2xl">محصولات اخوان</h2><p className="mt-2 text-sm text-grey-mid">برای مشاهده مدل‌ها و استعلام قیمت روز، دسته‌ی موردنظر را انتخاب کنید.</p></Reveal>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((cat, i) => (
             <Reveal key={cat.slug} delay={i * 80}><Link to={`/category/${cat.slug}`} className="group block overflow-hidden rounded-2xl bg-[#f0eee8]"><div className="aspect-[4/3]"><img src={cat.image} alt={cat.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div><div className="p-4"><h3 className="font-display text-lg font-bold">{cat.name}</h3><p className="mt-1 text-xs text-grey-mid">{cat.short}</p></div></Link></Reveal>
@@ -58,7 +58,7 @@ export default function AboutPage() {
       </section>
 
       <section id="contact" className="container-samsung pb-14 md:pb-20">
-        <Reveal><div className="rounded-3xl bg-[#111b33] p-6 text-white sm:p-8 md:p-10"><h2 className="font-display text-2xl font-black sm:text-3xl">برای انتخاب مدل مناسب راهنمایی لازم دارید؟</h2><p className="mt-2 max-w-[54ch] text-sm leading-7 text-white/70">قیمت و موجودی محصولات روزانه است؛ پیش از ثبت درخواست، مدل و شرایط ارسال را با کارشناسان فروش بررسی کنید.</p><div className="mt-5 flex flex-wrap gap-3"><a href="https://akhavanhome.com" target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-bold text-[#111b33]">مراجعه به اخوان هوم</a><Link to="/category/all" className="inline-flex h-11 items-center rounded-full border border-white/30 px-5 text-sm font-bold">انتخاب محصول</Link></div></div></Reveal>
+        <Reveal><div className="rounded-3xl bg-[#111b33] p-6 text-white sm:p-8 md:p-10"><h2 className="font-display text-xl font-black sm:text-2xl">برای انتخاب مدل مناسب راهنمایی لازم دارید؟</h2><p className="mt-2 max-w-[54ch] text-sm leading-7 text-white/70">قیمت و موجودی محصولات روزانه است؛ پیش از ثبت درخواست، مدل و شرایط ارسال را با کارشناسان فروش بررسی کنید.</p><div className="mt-5 flex flex-wrap gap-3"><a href="https://akhavanhome.com" target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-bold text-[#111b33]">مراجعه به اخوان هوم</a><Link to="/category/all" className="inline-flex h-11 items-center rounded-full border border-white/30 px-5 text-sm font-bold">انتخاب محصول</Link></div></div></Reveal>
       </section>
     </div>
   );

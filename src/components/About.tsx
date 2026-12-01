@@ -12,7 +12,7 @@ export default function About() {
       <div className="container-samsung relative z-10 grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
         <div>
           <Reveal variant="blur"><p className="mb-3 text-[11px] font-bold text-sky sm:text-xs">{about.eyebrow}</p></Reveal>
-          <Reveal delay={80}><h2 id="about-title" className="font-display text-[clamp(34px,6vw,64px)] font-black leading-tight tracking-[-0.035em]">{about.title}</h2></Reveal>
+          <Reveal delay={80}><h2 id="about-title" className="font-display text-[clamp(22px,4vw,30px)] font-black leading-[1.3] tracking-[-0.02em]">{about.title}</h2></Reveal>
           <Reveal delay={150}><p className="mt-4 max-w-[56ch] text-sm leading-8 text-white/75 sm:text-base">{about.body}</p></Reveal>
           <Reveal delay={220}><Link to={about.href} className="magnetic mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#111b33] transition-all hover:-translate-y-0.5 hover:bg-sky">{about.cta}<ArrowRight className="rotate-180" width={17} /></Link></Reveal>
         </div>
