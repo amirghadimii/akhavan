@@ -27,7 +27,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
           <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLiked((v) => !v); }} aria-label={liked ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"} aria-pressed={liked} className={cn("absolute left-2.5 top-2.5 z-10 grid h-9 w-9 place-items-center rounded-full border bg-white/90 backdrop-blur transition-all hover:scale-110", liked ? "border-red-200 text-red-500" : "border-line text-black/60")}>
             <HeartIcon width={16} height={16} fill={liked ? "currentColor" : "none"} />
           </button>
-          <img src={product.images[0]} alt={product.name} loading="lazy" draggable={false} className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
+          <img src={product.images[0]} alt={product.name} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
         </Link>
 
         <div className="flex flex-1 flex-col p-3 sm:p-4">

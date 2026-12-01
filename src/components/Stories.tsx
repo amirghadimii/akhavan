@@ -12,7 +12,7 @@ export default function Stories() {
           {stories.map((story, i) => (
             <Reveal key={story.id} delay={i * 100} className="w-[82%] shrink-0 snap-start xs:w-[72%] sm:w-[58%] md:w-auto">
               <Link to={story.href} className="@container group relative block aspect-[4/5] overflow-hidden rounded-[var(--card-radius)] bg-white card-hover">
-                <img src={story.image} alt={story.title} loading="lazy" className="card-image absolute inset-0 h-full w-full object-cover" />
+                <img src={story.image} alt={story.title} loading="lazy" decoding="async" className="card-image absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-transparent to-transparent" aria-hidden />
                 <span className="absolute right-[clamp(12px,4cqi,18px)] top-[clamp(12px,4cqi,18px)] rounded-full bg-black/60 px-[clamp(10px,3.5cqi,14px)] py-[clamp(4px,1.5cqi,6px)] text-[clamp(10px,3.2cqi,12px)] font-semibold text-white backdrop-blur">{story.chip}</span>
                 <span className="absolute inset-x-0 bottom-0 p-[clamp(14px,5.5cqi,24px)] text-white">

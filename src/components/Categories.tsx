@@ -23,7 +23,7 @@ export default function Categories() {
           {categories.map((cat, i) => (
             <Reveal key={cat.id} delay={i * 90} className="w-[80%] shrink-0 snap-start xs:w-[70%] sm:w-[55%] md:w-auto">
               <Link to={cat.href} className="@container group relative block h-[340px] overflow-hidden rounded-[var(--card-radius)] bg-[#eceae4] card-hover sm:h-[380px]">
-                <img src={images[cat.id]} alt={cat.name} loading="lazy" className="card-image absolute inset-0 h-full w-full object-cover" />
+                <img src={images[cat.id]} alt={cat.name} loading="lazy" decoding="async" className="card-image absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#111827]/85 via-transparent to-transparent" aria-hidden />
                 <span className="absolute left-[clamp(12px,4cqi,16px)] top-[clamp(12px,4cqi,16px)] grid h-[clamp(34px,9.5cqi,44px)] w-[clamp(34px,9.5cqi,44px)] place-items-center rounded-full border border-black/15 bg-white/80 text-black backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:bg-black group-hover:text-white"><ArrowUpRight /></span>
                 <span className="absolute inset-x-0 bottom-0 p-[clamp(14px,5cqi,24px)] text-white">

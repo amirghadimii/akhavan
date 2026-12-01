@@ -20,7 +20,7 @@ export default function Featured() {
           {featuredProducts.map((p, i) => (
             <Reveal key={p.id} delay={i * 90} variant="scale" className="w-[80%] shrink-0 snap-start xs:w-[70%] sm:w-[55%] md:w-auto">
               <Link to={p.href} className="@container group relative flex h-[420px] overflow-hidden rounded-[var(--card-radius)] border border-black/10 bg-[#f3f1ec] card-hover sm:h-[460px]">
-                <img src={images[p.id]} alt={p.name} loading="lazy" className="card-image absolute inset-0 h-full w-full object-cover" />
+                <img src={images[p.id]} alt={p.name} loading="lazy" decoding="async" className="card-image absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-transparent to-transparent" aria-hidden />
                 <span className="absolute right-[clamp(12px,4cqi,16px)] top-[clamp(12px,4cqi,16px)] rounded-full bg-white/90 px-[clamp(10px,3.2cqi,12px)] py-[clamp(4px,1.5cqi,6px)] text-[clamp(9px,3cqi,11px)] font-bold text-[#7d5120] shadow-sm transition-transform duration-300 group-hover:scale-105">{p.chip}</span>
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-[clamp(8px,3cqi,12px)] p-[clamp(14px,5.2cqi,20px)] text-white">
